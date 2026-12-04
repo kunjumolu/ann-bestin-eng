@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Jobin Paul Varghese & Amitha Kurian — Digital Wedding Card Interactions
+   Ann Mariya Siby & Bestin Sebastian — Digital Engagement Card Interactions
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -169,7 +169,7 @@ function initDressCodeModal() {
 }
 
 /* --------------------------------------------------------------------------
-   4. Calendar (.ics) Download for Wedding & Reception
+   4. Calendar (.ics) Download for Engagement & Reception
    -------------------------------------------------------------------------- */
 function initCalendarDownload() {
   const btn = document.getElementById('download-ics-btn');
@@ -179,25 +179,25 @@ function initCalendarDownload() {
     const icsContent = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//JobinAndAmitha//WeddingInvitation//EN',
+      'PRODID:-//AnnAndBestin//EngagementInvitation//EN',
       'CALSCALE:GREGORIAN',
       'BEGIN:VEVENT',
-      'UID:jobin-amitha-wedding-20261228@weddingcard',
-      'DTSTAMP:20261112T090000Z',
-      'DTSTART;VALUE=DATE:20261228',
-      'DTEND;VALUE=DATE:20261229',
-      'SUMMARY:Wedding of Jobin Paul Varghese & Amitha Kurian',
-      'LOCATION:St. George Jacobite Syrian Church, Mananthavady',
-      'DESCRIPTION:"Let all that you do be done in love." — 1 Corinthians 16:14. Ceremony from 9:30 AM.',
+      'UID:ann-bestin-engagement-20270111@engagementcard',
+      'DTSTAMP:20261204T100000Z',
+      'DTSTART:20270111T060000Z',
+      'DTEND:20270111T070000Z',
+      'SUMMARY:Engagement of Ann Mariya Siby & Bestin Sebastian',
+      'LOCATION:Merciful Jesus Church, Anappanthy',
+      'DESCRIPTION:"Let all that you do be done in love." — 1 Corinthians 16:14. Engagement ceremony at 11:30 AM.',
       'END:VEVENT',
       'BEGIN:VEVENT',
-      'UID:jobin-amitha-reception-20261228@weddingcard',
-      'DTSTAMP:20261112T090000Z',
-      'DTSTART:20261228T063000Z',
-      'DTEND:20261228T103000Z',
-      'SUMMARY:Wedding Reception — Jobin Paul Varghese & Amitha Kurian',
-      'LOCATION:Parakkal Auditorium, Mythrinagar, Mananthavady',
-      'DESCRIPTION:Reception from 12:00 PM onwards.',
+      'UID:ann-bestin-reception-20270111@engagementcard',
+      'DTSTAMP:20261204T100000Z',
+      'DTSTART:20270111T070000Z',
+      'DTEND:20270111T103000Z',
+      'SUMMARY:Engagement Reception — Ann Mariya Siby & Bestin Sebastian',
+      'LOCATION:St. Thomas Parish Hall, Kunnoth',
+      'DESCRIPTION:Engagement Reception from 12:30 PM onwards.',
       'END:VEVENT',
       'END:VCALENDAR'
     ].join('\r\n');
@@ -206,7 +206,7 @@ function initCalendarDownload() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'Jobin-and-Amitha-Wedding-Dates.ics';
+    link.download = 'Ann-and-Bestin-Engagement-Dates.ics';
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -217,8 +217,8 @@ function initCalendarDownload() {
 /* --------------------------------------------------------------------------
    5. Interactive RSVP Options & Google Sheets Integration
    -------------------------------------------------------------------------- */
-// Google Apps Script Web App URL for Sheet Integration:
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxmoX2geYzOX0a6TBQwFk5RQ30Tmy6WEeGNvmLzXKOODxU9kywXkTIXKayRrbYbURg/exec';
+// Google Apps Script Web App URL for Sheet Integration (configure for Ann & Bestin's sheet):
+const GOOGLE_SCRIPT_URL = '';
 
 function initRsvpForm() {
   const form = document.getElementById('rsvp-form');
@@ -230,8 +230,8 @@ function initRsvpForm() {
   const submitBtn = document.getElementById('rsvp-submit-btn');
   const statusEl = document.getElementById('rsvp-status');
 
-  const STORAGE_NAME_KEY = 'jobin_amitha_rsvp_name';
-  const STORAGE_CHOICE_KEY = 'jobin_amitha_rsvp_choice';
+  const STORAGE_NAME_KEY = 'ann_bestin_rsvp_name';
+  const STORAGE_CHOICE_KEY = 'ann_bestin_rsvp_choice';
 
   const updateMessage = (value) => {
     if (!noteText) return;
