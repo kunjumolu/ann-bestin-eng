@@ -418,45 +418,20 @@ function initPetalsCanvas() {
 }
 
 /* --------------------------------------------------------------------------
-   7. Gentle Web-Audio Harp Melody (No External Audio File Required)
+   7. Background Engagement Music (assets/music.m4a)
    -------------------------------------------------------------------------- */
 function initAmbientMusic() {
   const toggleBtn = document.getElementById('sound-toggle');
   const iconOff = document.getElementById('icon-sound-off');
   const iconOn = document.getElementById('icon-sound-on');
+  const audioEl = document.getElementById('bg-music');
   if (!toggleBtn) return;
 
-  let audioCtx = null;
+  const audio = audioEl || new Audio('assets/music.m4a');
+  audio.loop = true;
+  audio.volume = 0.65;
+
   let playing = false;
-  let timerId = null;
-  let stepIndex = 0;
-
-  // Soft F-major / D-minor warm harp arpeggio notes (Hz)
-  const melody = [
-    349.23, 440.0, 523.25, 659.25,
-    587.33, 523.25, 440.0, 392.0,
-    349.23, 440.0, 523.25, 698.46,
-    659.25, 587.33, 523.25, 440.0
-  ];
-
-  const playNote = (freq) => {
-    if (!audioCtx || !playing) return;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.032, now + 0.08);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + 2.2);
-  };
 
   const updateIcon = () => {
     toggleBtn.setAttribute('aria-pressed', String(playing));
@@ -466,36 +441,38 @@ function initAmbientMusic() {
 
   const start = () => {
     if (playing) return;
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-
-    if (!audioCtx) {
-      audioCtx = new AudioContextClass();
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          playing = true;
+          updateIcon();
+        })
+        .catch(() => {
+          playing = false;
+          updateIcon();
+        });
+    } else {
+      playing = !audio.paused;
+      updateIcon();
     }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-
-    playing = true;
-    updateIcon();
-
-    playNote(melody[stepIndex % melody.length]);
-    stepIndex++;
-
-    timerId = setInterval(() => {
-      playNote(melody[stepIndex % melody.length]);
-      stepIndex++;
-    }, 950);
   };
 
   const stop = () => {
+    audio.pause();
     playing = false;
-    if (timerId) {
-      clearInterval(timerId);
-      timerId = null;
-    }
     updateIcon();
   };
+
+  audio.addEventListener('play', () => {
+    playing = true;
+    updateIcon();
+  });
+
+  audio.addEventListener('pause', () => {
+    playing = false;
+    updateIcon();
+  });
 
   toggleBtn.addEventListener('click', () => {
     if (playing) {
