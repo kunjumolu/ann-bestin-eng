@@ -218,7 +218,7 @@ function initCalendarDownload() {
    5. Interactive RSVP Options & Google Sheets Integration
    -------------------------------------------------------------------------- */
 // Google Apps Script Web App URL for Sheet Integration (configure for Ann & Bestin's sheet):
-const GOOGLE_SCRIPT_URL = '';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby36iyw7gN1R3Yx7SYfdd8cu9kBwwKcnvRl6HcSDyuOGHOQlzz0r0UleMI7-ugkeo4Ing/exec';
 
 function initRsvpForm() {
   const form = document.getElementById('rsvp-form');
